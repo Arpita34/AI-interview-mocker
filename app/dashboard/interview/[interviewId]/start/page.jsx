@@ -41,6 +41,7 @@ function StartInterview(){
         {/* Questions */}
         <QuestionSection mockInterviewQuestion={mockInterviewQuestion}
         activeQuestionIndex={activeQuestionIndex}
+        setActiveQuestionIndex={setActiveQuestionIndex}
         />
 
        

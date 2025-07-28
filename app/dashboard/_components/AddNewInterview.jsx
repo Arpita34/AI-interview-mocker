@@ -132,7 +132,7 @@ setLoading(false);
       
       <h2 className=' text-lg text-center'>+Add New</h2>
       </div>
-      <Dialog open={openDialog}>
+      <Dialog open={openDialog} onOpenChange={setOpenDialog}>
   
   <DialogContent className='mx-w-2xl'>
     <DialogHeader>

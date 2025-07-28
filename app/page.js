@@ -1,11 +1,20 @@
-import { Button } from "/components/ui/button";
+'use client';
+import { useEffect } from "react";
+import { useRouter } from "next/navigation";
+import { useAuth } from "@clerk/nextjs";
 
+export default function Home() {
+  const { isSignedIn, isLoaded } = useAuth();
+  const router = useRouter();
 
-export default function Home(){
-  return(
-    <div>
-    <h2> Subscribe to Tubeguruji !</h2>
-     <Button>Subscribe</Button> 
-    </div>
-  )
+  useEffect(() => {
+    if (!isLoaded) return; // wait for auth to load
+    if (isSignedIn) {
+      router.push("/dashboard");
+    } else {
+      router.push("/sign-in");
+    }
+  }, [isSignedIn, isLoaded, router]);
+
+  return null;
 }
